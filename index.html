@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasbeeh Counter (Advanced)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #dff9fb, #c7ecee);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #2d3436;
+        }
+
+        .counterContainer {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .countNum {
+            font-size: 60px;
+            color: #0984e3;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .countInc {
+            background: #00b894;
+            color: white;
+        }
+
+        .countInc:hover {
+            background: #019875;
+        }
+
+        .countRes {
+            background: #d63031;
+            color: white;
+        }
+
+        .countRes:hover {
+            background: #b71c1c;
+        }
+
+        .imgBox {
+            margin-top: 20px;
+        }
+
+        .zikarImg {
+
+            border-radius: 15px;
+            border: 4px solid #0984e3;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: 0.5s;
+            object-fit: contain;
+        }
+
+        .zikarImg:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Tasbeeh Counter (Advanced)</h1>
+
+    <div class="counterContainer">
+        <h1 class="countNum">0</h1>
+        <button class="countInc">Count</button>
+        <button class="countRes">Reset</button>
+    </div>
+
+    <div class="imgBox">
+        <img src="Pics/alhamdullilah-img.jpg" alt="img" srcset="" class="zikarImg">
+    </div>
+
+    <audio id="clickSound" src="Audios/beep-sound-copy.mp3"></audio>
+    <script>
+
+        let countNum = document.querySelector(".countNum")
+        let countInc = document.querySelector(".countInc")
+        let countRes = document.querySelector(".countRes")
+        let img = document.querySelector(".zikarImg")
+        let sound = document.querySelector("audio")
+
+        let count = 0
+
+        countInc.addEventListener("click", () => {
+            count++;
+            countNum.textContent = count;
+
+            // sound (optional add)
+
+            if (count <= 33) {
+                img.src = "Pics/alhamdullilah-img.jpg";
+                sound.src = "Audios/beep-sound-copy.mp3"
+
+            }
+            else if (count <= 66) {
+                img.src = "Pics/subhanallah-img.jpg";
+                sound.src = "Audios/beep-sound-copy.mp3"
+
+            }
+            else if (count <= 100) {
+                img.src = "Pics/allahuakbar-img.png";
+                sound.src = "Audios/beep-sound-copy.mp3"
+
+            }
+            else {
+                count = 100; // stop overflow
+                countNum.textContent = count;
+            }
+
+            document.getElementById("clickSound").play();
+        });
+        countRes.addEventListener("click", () => {
+            count = 0
+            countNum.textContent = count
+            img.src = "Pics/alhamdullilah-img.jpg"
+        })
+    </script>
+</body>
+
+</html>
