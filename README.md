@@ -53,13 +53,3 @@ This app helps users keep track of zikr (tasbeeh) with sound effects and image c
 This project is made for learning JavaScript DOM manipulation and building interactive web applications.
 
 ---
-
-## ❤️ Developer
-
-Made with ❤️ for learning web development and practicing JavaScript.
-
----
-
-## 📌 Note
-
-This is a beginner-friendly project with a focus on UI, logic, and interactivity.
